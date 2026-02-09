@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Me contacter</title>
+    <link rel="stylesheet" href="css/styles3.css">
+</head>
+
+<body>
+<section class="top-page">
+
+    <header>
+        <nav class="nav">
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="index1.html">À propos de moi</a></li>
+            </ul>
+            <a href="#" class="texte" id="contactBtn"></a>
+        </nav>
+    </header>
+
+    <div class="langing-page">
+        <h1 class="big-title" id="title"></h1>
+    </div>
+
+    <div class="contact-box hidden">
+
+        <div class="contact-item">
+            <h3>Téléphone</h3>
+            <p>01-41-67-92-02<br>07-77-70-95-77</p>
+        </div>
+
+        <div class="contact-item">
+            <h3>LinkedIn</h3>
+            <p>Anderson ASSOUMOU</p>
+        </div>
+
+        <div class="contact-item">
+            <h3>Adresse mail</h3>
+            <p>andersonassoumou1@gmail.com</p>
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+/* Texte animé */
+const text = "Comment me contacter ?";
+let index = 0;
+const speed = 100;
+const title = document.getElementById("title");
+
+function typeEffect() {
+    if (index < text.length) {
+        title.textContent += text.charAt(index);
+        index++;
+        setTimeout(typeEffect, speed);
+    }
+}
+typeEffect();
+
+/* scroll */
+const contactBox = document.querySelector(".contact-box");
+
+window.addEventListener("scroll", () => {
+    const position = contactBox.getBoundingClientRect().top;
+    const screenHeight = window.innerHeight;
+
+    if (position < screenHeight - 100) {
+        contactBox.classList.remove("hidden");
+        contactBox.classList.add("show");
+    }
+});
+
+/* Bouton */
+const contactBtn = document.getElementById("contactBtn");
+
+contactBtn.addEventListener("mouseover", () => {
+    contactBtn.textContent = "Disponible";
+});
+
+contactBtn.addEventListener("mouseout", () => {
+    contactBtn.textContent = "Me contacter";
+});
+</script>
+
+</body>
+</html>

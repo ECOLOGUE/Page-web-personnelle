@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/styles1.css">
+    <title>À propos de moi</title>
+</head>
+
+<body>
+<section class="top-page">
+
+    <header>
+        <nav class="nav">
+            <ul>
+                <li><a href="index.html">Acceuil</a></li>
+                <li><a href="index2.html">Mes compétences</a></li>
+            </ul>
+            <a href="index3.html" class="texte" id="contactBtn">Me contacter</a>
+        </nav>
+    </header>  
+
+    <div class="langing-page">
+        <h1 class="big-title" id="title">
+        </h1> 
+    </div>
+
+    <div class="parag hidden">
+        <p>
+            Je suis dépuis longtemps passioné de technologie.
+            J'ai fais un cursus en écologie qui s'est sanctionné par un MASTER. <br>
+            J'ai aussi une double licence en botanique et en science des ressources minières. <br>
+            J'aimes écouter de la musique à mes temps libre.<br>
+            Apprendre de nouvelles chose me passionne tout aussi. <br>
+            Je suis très sociable et ouvert, du coup j'aime bien apprendre et decouvrir. <br>
+            Je me definirais comme étant un challenger qui ne recule devant aucun défis.
+        </p>
+    </div>
+
+</section>
+
+<script>
+/* Texte animé */
+const text = "Que faut-il savoir à mon sujet ?";
+let index = 0;
+const speed = 100;
+const title = document.getElementById("title");
+
+function typeEffect() {
+    if (index < text.length) {
+        title.textContent += text.charAt(index);
+        index++;
+        setTimeout(typeEffect, speed);
+    }
+}
+typeEffect();
+
+/* Apparition au scroll */
+const parag = document.querySelector(".parag");
+
+window.addEventListener("scroll", () => {
+    const position = parag.getBoundingClientRect().top;
+    const screenHeight = window.innerHeight;
+
+    if (position < screenHeight - 100) {
+        parag.classList.remove("hidden");
+        parag.classList.add("show");
+    }
+});
+
+/* Bouton interactif */
+const contactBtn = document.getElementById("contactBtn");
+
+contactBtn.addEventListener("mouseover", () => {
+    contactBtn.textContent = "Écris-moi !";
+});
+
+contactBtn.addEventListener("mouseout", () => {
+    contactBtn.textContent = "Me contacter";
+});
+</script>
+
+</body>
+</html>

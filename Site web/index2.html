@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes compétences</title>
+    <link rel="stylesheet" href="css/styles2.css">
+</head>
+
+<body>
+
+<header class="header">
+    <nav class="nav">
+        <ul class="menu">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="index1.html">À propos de moi</a></li>
+        </ul>
+        <a href="index3.html" class="contactBtn">Me contacter</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="competences">
+        <h2>Mes compétences</h2>
+        <p class="intro">
+            Voici un aperçu des domaines dans lesquels j’ai développé une expertise :
+        </p>
+
+        <ul class="liste-competences">
+            <li>Gestion des écosystèmes</li>
+            <li>Cartographie et télédétection</li>
+            <li>Inventaire botanique et floristique</li>
+            <li>Analyse et traitement de données</li>
+            <li>Analyse des données avec Python et R</li>
+            <li>Suivi et évaluation de projets</li>
+        </ul>
+    </section>
+
+</main>
+
+<script>
+/* Bouton interactif */
+const contactBtn = document.getElementById("contactBtn");
+contactBtn.addEventListener("mouseover", () => {
+    contactBtn.textContent = "Écris-moi !";
+});
+
+contactBtn.addEventListener("mouseout", () => {
+    contactBtn.textContent = "Me contacter";
+});
+</script>
+</body>
+</html>

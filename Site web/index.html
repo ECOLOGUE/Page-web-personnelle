@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/styles1.css">
+    <title>À propos de moi</title>
+</head>
+
+<body>
+<section class="top-page">
+
+    <header>
+        <nav class="nav">
+            <ul>
+                <li><a href="index1.html">A propos de moi</a></li>
+                <li><a href="index2.html">Mes compétences</a></li>
+            </ul>
+            <a href="index3.html" class="texte" id="contactBtn">Me contacter</a>
+        </nav>
+    </header>  
+
+    <div class="langing-page">
+        <h1 class="big-title" id="title">
+        </h1> 
+    </div>
+
+    <div>
+     </div>
+
+    <img src="image\unnamed.jpg" class="cercle-parfait" alt="Description"> 
+   
+    <div class="parag hidden">
+        <p>
+            Je suis <strong>Anderson ASSOUMOU</strong>, écologue de formation, 
+            animé par la volonté de connecter la science de la nature aux technologies modernes.
+        </p>
+        <p>
+            Mon objectif est d’utiliser la <strong>data, la cartographie et la programmation</strong>
+            pour mieux comprendre, protéger et valoriser les écosystèmes.
+        </p>
+        <p>
+            Je crois fermement que l’innovation technologique peut devenir un
+            <strong>levier puissant pour la conservation de la biodiversité</strong>.
+        </p>
+    </div>
+
+</section>
+
+<script>
+/* Texte animé */
+const text = "Bienvenu sur ma page web";
+let index = 0;
+const speed = 100;
+const title = document.getElementById("title");
+
+function typeEffect() {
+    if (index < text.length) {
+        title.textContent += text.charAt(index);
+        index++;
+        setTimeout(typeEffect, speed);
+    }
+}
+typeEffect();
+
+/* Apparition au scroll */
+const parag = document.querySelector(".parag");
+
+window.addEventListener("scroll", () => {
+    const position = parag.getBoundingClientRect().top;
+    const screenHeight = window.innerHeight;
+
+    if (position < screenHeight - 100) {
+        parag.classList.remove("hidden");
+        parag.classList.add("show");
+    }
+});
+
+/* Bouton interactif */
+const contactBtn = document.getElementById("contactBtn");
+
+contactBtn.addEventListener("mouseover", () => {
+    contactBtn.textContent = "Écris-moi !";
+});
+
+contactBtn.addEventListener("mouseout", () => {
+    contactBtn.textContent = "Me contacter";
+});
+</script>
+
+</body>
+</html>
